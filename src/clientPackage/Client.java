@@ -1,8 +1,11 @@
 package clientPackage;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
+import java.util.Scanner;
 
 public class Client {
 	public static void main(String[] args) {
@@ -16,8 +19,31 @@ public class Client {
          System.out.println("je suis un client connecté");
 		//à compléter (TODO)
          
+         //Création des flux
+         DataInputStream in = new DataInputStream(socketClient.getInputStream());
+         DataOutputStream out = new DataOutputStream(socketClient.getOutputStream());
+         Scanner sc = new Scanner(System.in);
+
+         int x;
+         do {
+             System.out.print("Entrez un entier (0 pour quitter) : ");
+             x = sc.nextInt();
+
+             // Envoi du nombre au serveur
+             out.writeInt(x);
+
+             if (x != 0) {
+                 // Réception du résultat apres multiplication
+                 int resultat = in.readInt();
+                 System.out.println("Résultat reçu du serveur : " + resultat);
+             }
+
+         } while (x != 0);
+         
+         
 		// La dernière étape : Fermer socket
 		//à compléter (TODO)
+         System.out.println("Fermeture de la connexion...");
 		socketClient.close();
 		
 		
@@ -27,4 +53,28 @@ public class Client {
 	}
 }
 
+
+
+//le serveur attend le client pour connecter sur le meme port 
+//dans serveur socketclient.accept va donner true (client connecté)
+//pour 1ere question client envoie l'entier au serveur avec DataOutputDteam et le serveur la recu avec DataInputStream et le traite en le multipliant
+//par 5 et le renvoiyant au client qui va retourner le resultat.
+
+//5eme question , en entrant dans la boucle à chaque fois
+//le client va envoyer la req contnant le nombre >0 saisit au clavier à l'aide du scanner au serveur 
+//avec DataOutputStream (ecriture)  (.WriteInt)
+//mssg entrez un entier (0 pour quitter) est affiché avec possibilité de saisie au clavier 
+//et le serveur va la lire avec DatainputStream (LEcture) (.ReadInt)
+//mssg affiché nombre recu : x
+//le serveur va le multiplier *5 , affiche le "resultat" et envoie la reponse (resultat) au client  avec DataOutPutStraem et .WriteInt
+//le client va lire la resultat avec DataInputStream (ReadInt)
+//un message affiché Resultat recu du serveur : x
+
+//cette operation se repete jusqu'au client saisie un entier 0 =>sortie de la boucle
+
+
+//le flux de communication presentent l'echange des message entre client serveur (outputStream et i,putStream)
+//Autrement dit, c’est le canal de dialogue entre les deux.
+//le flux de trait L’interprétation et la réaction aux messages reçus
+//Autrement dit, c’est la logique interne du programme qui décide quoi faire avec les données reçues.
 

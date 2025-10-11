@@ -1,5 +1,7 @@
 package serverPackage;
-
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.ServerSocket;
@@ -19,11 +21,37 @@ public class Server {
 			Socket socketClient = socketServeur.accept();//le client est connecté
 			System.out.println("un serveur est connecté ");
 			
-			
-			//derniere etape : fermer socket
-			socketClient.close();
-		}catch (Exception e) {
-		      e.printStackTrace();
-	    }
-	}
+			//Flux d’entrée/sortie
+            DataInputStream in = new DataInputStream(socketClient.getInputStream());
+            DataOutputStream out = new DataOutputStream(socketClient.getOutputStream());
+
+            int x;
+
+            //Boucle de traitement
+            do {
+                //Lecture du nombre envoyé par le client
+                x = in.readInt();
+                System.out.println("Nombre reçu : " + x);
+
+                if (x != 0) {
+                    int resultat = x * 5;
+                    System.out.println("Résultat calculé : " + resultat);
+
+                    // Envoi du résultat au client
+                    out.writeInt(resultat);
+                }
+
+            } while (x != 0);
+           
+            // La dernière étape : Fermer socket
+    		//à compléter (TODO)
+            System.out.println("Fermeture de la connexion...");
+            socketClient.close();
+            
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
+
