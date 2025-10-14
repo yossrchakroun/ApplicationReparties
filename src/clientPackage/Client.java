@@ -11,7 +11,6 @@ public class Client {
 	public static void main(String[] args) {
 		try {
 		//1ere etape : creation de socket pour envoyer la req au serveur
-			//à compléter (TODO)
 		System.out.println("Je suis un client pas encore connecté...");
          Socket socketClient= new Socket("192.168.56.1" , 6005);
          //meme port utilisé (occupé) par le serveur
@@ -22,30 +21,45 @@ public class Client {
          //Création des flux
          DataInputStream in = new DataInputStream(socketClient.getInputStream());
          DataOutputStream out = new DataOutputStream(socketClient.getOutputStream());
+         
          Scanner sc = new Scanner(System.in);
-
-         int x;
+         
+         int choix;
          do {
-             System.out.print("Entrez un entier (0 pour quitter) : ");
-             x = sc.nextInt();
-
-             // Envoi du nombre au serveur
-             out.writeInt(x);
-
-             if (x != 0) {
-                 // Réception du résultat apres multiplication
-                 int resultat = in.readInt();
-                 System.out.println("Résultat reçu du serveur : " + resultat);
-             }
-
-         } while (x != 0);
-         
-         
+        	 System.out.print(" ----Presenter le menu de calculatrice-----");
+        	 System.out.println("1. Addition");
+        	 System.out.println("2. soustraction");
+        	 System.out.println("3. Multiplication");
+        	 System.out.println("4. Division");
+        	 System.out.println("0 .Quitter");
+        	 System.out.println("enter votre choix : ");
+        	 //ecriture du choix par clt au clavier
+        	 choix=sc.nextInt();
+        	 
+        	 if ( choix==0) {
+        		 out.writeInt(0);//signal de la fin
+        		 break;
+        	 }
+        	 
+        	 System.out.print("enter un entier : ");
+        	 //ecriture de l'entier par clt au clavier
+        	 int x = sc.nextInt();
+        	 
+        	 //envoie de choix et de l'entier au client
+        	 out.writeInt(choix);
+        	 out.writeInt(x);
+        	 
+        	 //lecture de resultat à partir le serveur
+        	 Double res;
+        	 System.out.println("resultat : "+ in.readDouble());
+        	 
+         }while(choix!=0);
+                  
 		// La dernière étape : Fermer socket
-		//à compléter (TODO)
+         sc.close();
+		 socketClient.close();
          System.out.println("Fermeture de la connexion...");
-		socketClient.close();
-		
+
 		
 		}catch (Exception e) {
 		      e.printStackTrace();
